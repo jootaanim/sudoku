@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>초간단 스도쿠 — 매일 두뇌 운동, 4가지 난이도 클래식 스도쿠</title>
+<meta name="description" content="초간단 스도쿠: 쉬움·보통·어려움·전문가 4가지 난이도의 클래식 9×9 스도쿠. 유일해 보장 퍼즐 생성, 메모(연필) 모드, 힌트, 실행 취소, 자동 저장 이어하기, 난이도별 기록·통계, 10개 언어 지원. 모든 데이터는 기기 내부에만 저장됩니다.">
+<style>
+  :root { --ground:#F2F4F6; --card:#FFFFFF; --text:#191F28; --sub:#6B7684; --muted:#8B95A1; --indigo:#4B57E8; --indigo-deep:#3843D0; --indigo-soft:#EEF0FF; --blue:#3182F6; --blue-soft:#E8F3FF; --mint:#12B886; --mint-soft:#D7F7E3; --line:#E5E8EB; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ground); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif; line-height:1.65; word-break:keep-all; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 28px 20px 64px; }
+  header { display:flex; align-items:center; justify-content:space-between; padding: 4px 4px 24px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; }
+  .brand img { width:38px; height:38px; border-radius:12px; }
+  header nav a { color:var(--sub); text-decoration:none; font-size:14px; font-weight:600; margin-left:14px; }
+  .hero { background:var(--card); border-radius:28px; padding:40px 32px; text-align:center; box-shadow:0 2px 12px rgba(25,31,40,.04); }
+  .hero img.app { width:112px; height:112px; border-radius:28px; box-shadow:0 8px 24px rgba(49,130,246,.25); }
+  .hero h1 { font-size:38px; margin:18px 0 8px; letter-spacing:-.03em; }
+  .hero p { color:var(--sub); font-size:17px; margin:0 auto; max-width:600px; }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:20px; }
+  .badge { background:var(--ground); color:#4E5968; border-radius:999px; padding:8px 14px; font-size:13px; font-weight:700; }
+  .badge.indigo { background:var(--indigo-soft); color:var(--indigo-deep); }
+  .badge.mint { background:var(--mint-soft); color:#0B7A55; }
+  .badge.blue { background:var(--blue-soft); color:#1B64DA; }
+  h2 { font-size:22px; letter-spacing:-.02em; margin:36px 4px 14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px; }
+  .card { background:var(--card); border-radius:22px; padding:22px 22px; box-shadow:0 2px 10px rgba(25,31,40,.04); }
+  .card .emoji { font-size:24px; }
+  .card h3 { font-size:17px; margin:10px 0 6px; letter-spacing:-.01em; }
+  .card p { margin:0; color:var(--sub); font-size:14px; }
+  .notice { background:var(--card); border-radius:22px; padding:22px; margin-top:12px; font-size:14px; color:var(--sub); }
+  .notice strong { color:var(--text); }
+  .notice a { color:var(--indigo); }
+  .links { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; justify-content:center; }
+  .links a { display:inline-block; background:var(--indigo); color:#fff; text-decoration:none; font-weight:700; font-size:14px; padding:12px 18px; border-radius:14px; }
+  .links a.ghost { background:var(--card); color:var(--indigo-deep); border:1px solid #C3C9FF; }
+  footer { text-align:center; color:var(--muted); font-size:13px; margin-top:36px; }
+  footer a { color:var(--sub); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><img src="icon-512.png" alt="초간단 스도쿠 아이콘"> 초간단 스도쿠</div>
+    <nav>
+      <a href="contact.html">문의하기</a>
+      <a href="privacy-policy.html">개인정보처리방침</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <img class="app" src="icon-512.png" alt="초간단 스도쿠 앱 아이콘">
+    <h1>초간단 스도쿠</h1>
+    <p>쉬움부터 전문가까지 4가지 난이도의 클래식 9×9 스도쿠. 모든 퍼즐은 답이 하나뿐인 새 문제로 만들어지고, 메모·힌트·실행 취소와 자동 저장으로 끊겨도 이어서 풀 수 있어요.</p>
+    <div class="badges">
+      <span class="badge indigo">4가지 난이도 · 유일해 보장</span>
+      <span class="badge blue">메모(연필) 모드</span>
+      <span class="badge mint">기기 내부에만 저장</span>
+      <span class="badge">실수 3회 제한 옵션</span>
+      <span class="badge">10개 언어 지원</span>
+      <span class="badge">회원가입 없음</span>
+    </div>
+    <div class="links">
+      <a href="privacy-policy.html">개인정보처리방침 보기</a>
+      <a class="ghost" href="contact.html">문의하기</a>
+    </div>
+  </section>
+
+  <h2>주요 기능</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="emoji">🔢</div>
+      <h3>4가지 난이도 · 항상 유일해</h3>
+      <p>쉬움(숫자 42개)·보통(33개)·어려움(28개)·전문가(24개). 난이도를 고를 때마다 새 퍼즐을 만들고, 답이 정확히 하나뿐인 문제만 출제합니다.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🎯</div>
+      <h3>풀기 편한 보드</h3>
+      <p>3×3 굵은 경계의 선명한 보드에 선택한 행·열·박스와 같은 숫자를 밝게 표시합니다. 내가 채운 숫자는 파랑, 주어진 숫자는 검정으로 구분해요.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">✏️</div>
+      <h3>메모(연필) 모드</h3>
+      <p>한 칸에 후보 숫자를 3×3 작은 글씨로 적어 둘 수 있어요. 숫자를 맞게 넣으면 같은 행·열·박스의 메모에서 그 숫자가 저절로 지워집니다.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">↩️</div>
+      <h3>실행 취소 · 지우기 · 힌트</h3>
+      <p>몇 수든 되돌리기, 한 칸 비우기, 막히면 힌트 한 번으로 선택한 빈 칸에 정답을 채웁니다.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">⚠️</div>
+      <h3>실수 표시 · 3회 제한 옵션</h3>
+      <p>틀린 숫자는 빨갛게 표시하고 실수를 세어 줍니다. 원하면 실수 3회 제한을 켜서 3번 틀리면 이번 판을 끝낼 수 있어요(설정에서 켜고 끄기).</p>
+    </div>
+    <div class="card">
+      <div class="emoji">💾</div>
+      <h3>끊겨도 이어서 풀기</h3>
+      <p>타이머와 진행 상태를 자동 저장해 앱을 껐다 켜도 풀던 판이 그대로 남아 있어요. 앱을 떠나면 자동 일시정지되어 시간이 흐르지 않습니다.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">📊</div>
+      <h3>난이도별 기록 · 통계</h3>
+      <p>완성 횟수, 최고 기록, 평균 시간, 연승과 최고 연승, 최근 완성 기록 20판을 확인할 수 있어요.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🎨</div>
+      <h3>다크 모드 · 10개 언어</h3>
+      <p>시스템·라이트·다크 테마와 한국어·영어·일본어·중국어 번체·스페인어·포르투갈어(브라질)·독일어·프랑스어·인도네시아어·베트남어를 지원합니다.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🔒</div>
+      <h3>내 기기에만 저장</h3>
+      <p>퍼즐·기록·설정은 서버로 전송하지 않고 기기 내부에만 보관합니다. 계정도 로그인도 필요 없어요.</p>
+    </div>
+  </div>
+
+  <h2>알려 두실 점</h2>
+  <div class="notice">
+    <p style="margin:0 0 8px"><strong>광고 안내.</strong> 앱 하단에는 Google AdMob 배너 광고가 게재되며, 광고 맞춤설정에 광고 ID가 사용될 수 있습니다. 자세한 내용은 <a href="privacy-policy.html">개인정보처리방침</a>에서 확인하세요.</p>
+    <p style="margin:0 0 8px"><strong>기기 내부 저장.</strong> 진행 중인 판·기록·설정은 이용자의 기기(SharedPreferences)에만 저장됩니다. 설정 → 기록 초기화로 지우거나 앱을 삭제하면 함께 사라져요.</p>
+    <p style="margin:0 0 8px"><strong>단순한 숫자 퍼즐 게임.</strong> 점수·순위·경쟁 요소가 없는 혼자 즐기는 오프라인 게임입니다.</p>
+    <p style="margin:0"><strong>문의.</strong> 운영자 psdus · <a href="mailto:psdus0331@gmail.com">psdus0331@gmail.com</a> · <a href="contact.html">문의하기 페이지</a></p>
+  </div>
+
+  <footer>
+    © 2026 psdus · 초간단 스도쿠 · <a href="privacy-policy.html">개인정보처리방침</a> · <a href="contact.html">문의하기</a>
+  </footer>
+</div>
+</body>
+</html>

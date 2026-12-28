@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 라이트 모드 — 깔끔한 모던 핀테크 스타일(인디고/블루 포인트) -->
+    <color name="ground">#F2F4F6</color>
+    <color name="card">#FFFFFF</color>
+    <color name="card_stroke">#E9ECF0</color>
+    <color name="fill">#EEF1F4</color>
+    <color name="fill_strong">#E5E8EC</color>
+    <color name="indigo">#4B57E8</color>
+    <color name="indigo_deep">#3843D0</color>
+    <color name="indigo_soft">#EEF0FF</color>
+    <color name="indigo_track">#DDE1FF</color>
+    <color name="indigo_border">#C3C9FF</color>
+    <color name="blue">#3182F6</color>
+    <color name="blue_soft">#E8F3FF</color>
+    <color name="red_now">#FF3B30</color>
+    <color name="red_soft">#FFE5E3</color>
+    <color name="green">#12B886</color>
+    <color name="green_soft">#D7F7E3</color>
+    <color name="text_primary">#191F28</color>
+    <color name="text_secondary">#6B7684</color>
+    <color name="text_muted">#8B95A1</color>
+    <color name="text_faint">#C4CBD3</color>
+    <color name="disabled">#BFC6CE</color>
+    <color name="divider">#E5E8EB</color>
+    <color name="ripple">#1A191F28</color>
+    <color name="white">#FFFFFF</color>
+    <color name="scrim">#66000000</color>
+
+    <!-- 스도쿠 보드 -->
+    <color name="board_bg">#FFFFFF</color>
+    <color name="cell_selected">#C7D2FF</color>
+    <color name="cell_peer">#EDF1FA</color>
+    <color name="cell_same">#D7E2FF</color>
+    <color name="cell_wrong">#FFE3E1</color>
+    <color name="grid_line">#DCE1E8</color>
+    <color name="grid_line_bold">#2C3644</color>
+    <color name="given_text">#191F28</color>
+    <color name="user_text">#2F7CF6</color>
+    <color name="note_text">#6B7684</color>
+    <color name="note_selected_text">#3843D0</color>
+    <color name="number_bg">#EEF1F4</color>
+    <color name="number_bg_active">#EEF0FF</color>
+    <color name="number_disabled">#C4CBD3</color>
+</resources>
