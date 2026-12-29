@@ -504,21 +504,17 @@ class BillingTest {
             }
         }
 
-        fun walk(dir: File, depth: Int = 0) {
-            if (!dir.isDirectory || depth > 6) return
-            dir.listFiles()?.forEach { f ->
-                if (f.isDirectory) {
-                    val n = f.name
-                    if (n == "intermediates" || n == "outputs" || n == "dex" || n == "tmp" ||
-                        n.startsWith("dexBuilder") || n.startsWith("mergeExtDex") || n.startsWith("mergeLibDex") ||
-                        n.startsWith("mergeProjectDex") || n == "runtime_library_classes_jar" || n == "apk" || n == "bundle"
-                    ) walk(f, depth + 1)
-                } else if (f.name.endsWith(".dex") || f.name.endsWith(".apk") || f.name.endsWith(".aab")) {
-                    scanFile(f)
-                }
+        // app/build 아래의 DEX·APK·AAB — 병합 DEX(클래스 하나짜리 작은 dex 는 건너뛴다)와 outputs
+        File(root, "app/build").walkTopDown().forEach { f ->
+            if (!f.isFile) return@forEach
+            val n = f.name.lowercase()
+            val len = f.length()
+            if (n.endsWith(".apk") || n.endsWith(".aab")) {
+                scanFile(f)
+            } else if (n.endsWith(".dex") && len > 200_000) {
+                scanFile(f)
             }
         }
-        walk(File(root, "app/build"))
         val downloads = File("/workspace/downloads")
         if (downloads.isDirectory) {
             downloads.listFiles()
@@ -526,6 +522,7 @@ class BillingTest {
                 ?.forEach { scanFile(it) }
         }
 
+        println("DEX_SCAN blobs=${dexBlobs.size} " + dexBlobs.joinToString { it.first })
         if (dexBlobs.isEmpty()) {
             // 단위 테스트만 먼저 도는 CI(클린 체크아웃)에서는 아직 DEX가 없다 — 라이브러리 버전으로 대체 확인한다.
             assertEquals("8.3.0", com.android.billingclient.BuildConfig.VERSION_NAME)
