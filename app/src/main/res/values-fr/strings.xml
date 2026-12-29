@@ -107,4 +107,23 @@
     <string name="reset_stats_sub">Supprime tous les compteurs, meilleurs temps et séries.</string>
     <string name="dialog_reset_stats_title">Réinitialiser les statistiques</string>
     <string name="dialog_reset_stats_msg">Tous les scores et statistiques de cet appareil seront supprimés. Action irréversible.</string>
+    <string name="remove_ads_title">Supprimer les publicités</string>
+    <string name="remove_ads_sub">Un seul achat supprime définitivement les publicités pour ce compte Google. Si vous réinstallez l\'application, utilisez Restaurer l\'achat pour les retrouver.</string>
+    <string name="remove_ads_button">Supprimer les publicités · %1$s</string>
+    <string name="remove_ads_done_badge">Publicités supprimées ✓</string>
+    <string name="remove_ads_done_sub">Les publicités ne s\'affichent plus.</string>
+    <string name="remove_ads_restore">Restaurer l\'achat</string>
+    <string name="remove_ads_play_note">Le paiement est traité par Google Play.</string>
+    <string name="remove_ads_status_connecting">Connexion à Google Play…</string>
+    <string name="remove_ads_status_connected">Connecté à Google Play.</string>
+    <string name="remove_ads_status_unavailable">Google Play n\'est pas disponible pour le moment. Réessayez dans un instant.</string>
+    <string name="remove_ads_status_product_unavailable">Impossible de charger l\'article de suppression des publicités. Réessayez dans un instant.</string>
+    <string name="remove_ads_status_purchasing">Ouverture de l\'écran de paiement…</string>
+    <string name="remove_ads_status_pending">Votre paiement est en attente d\'approbation. Les publicités disparaîtront dès qu\'il sera approuvé.</string>
+    <string name="remove_ads_status_purchased">Publicités supprimées.</string>
+    <string name="remove_ads_status_restored">Achat restauré.</string>
+    <string name="remove_ads_status_restore_empty">Aucun achat à restaurer n\'a été trouvé.</string>
+    <string name="remove_ads_status_canceled">Achat annulé.</string>
+    <string name="remove_ads_status_failed">L\'achat n\'a pas pu être finalisé. Réessayez dans un instant.</string>
+    <string name="remove_ads_status_already_owned">Vous possédez déjà cet article. Chargement de votre achat…</string>
 </resources>

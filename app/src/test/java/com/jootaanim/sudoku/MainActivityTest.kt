@@ -700,7 +700,7 @@ class MainActivityTest {
         assertNotNull(findTag(act.window.decorView, "btn_contact_settings"))
         assertNotNull(findTag(act.window.decorView, "btn_contact_page"))
         assertNotNull(findTag(act.window.decorView, "btn_privacy_policy"))
-        assertEquals("v1.0.0", textOf(act, "app_version"))
+        assertEquals("v1.0.1", textOf(act, "app_version"))
         assertTrue(allTexts(act).contains("운영자 psdus · psdus0331@gmail.com"))
         clickTag(act, "btn_contact_settings")
         val texts = dialogTexts()

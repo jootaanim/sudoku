@@ -4,10 +4,10 @@
 쉬움·보통·어려움·전문가 4가지 난이도, 답이 정확히 하나뿐인(유일해 보장) 새 퍼즐 생성, 메모(연필) 모드·실행 취소·힌트, 실수 3회 제한 옵션, 자동 저장 이어하기, 난이도별 기록·통계를 담았습니다.
 
 - 패키지명: `com.jootaanim.sudoku`
-- 버전: `1.0.0` (versionCode 1)
+- 버전: `1.0.1` (versionCode 2) — Google Play 인앱 결제 ‘광고 제거’(`remove_ads`, ₩2,900, Billing 8.3.0) 추가
 - 최소 지원: Android 8.0 (API 26) / targetSdk 36
 - 언어: 한국어·영어·일본어·중국어 번체·스페인어·포르투갈어(브라질)·독일어·프랑스어·인도네시아어·베트남어 (10개 언어 + 영어 폴백)
-- 광고: 하단 **Google AdMob 배너** (앱 ID `ca-app-pub-4656291081553950~2031576314` · `banner_main` `ca-app-pub-4656291081553950/3747982661` / 디버그 빌드는 Google 공식 테스트 ID)
+- 광고: 하단 **Google AdMob 배너** (앱 ID `ca-app-pub-4656291081553950~2031576314` · `banner_main` `ca-app-pub-4656291081553950/3747982661` / 디버그 빌드는 Google 공식 테스트 ID). 설정의 **광고 제거**(1회성 비소모성 인앱 상품 `remove_ads`, 기본 표시가 ₩2,900, `com.android.billingclient:billing-ktx:8.3.0`)를 구매하면 배너가 즉시 사라지고 `SharedPreferences` 캐시로 오프라인·재시작에도 유지됩니다.
 - 저장: 진행 중인 판·기록·설정은 **기기 내부(SharedPreferences)에만 저장** — 계정·로그인·서버 없음
 
 ## 주요 기능
@@ -47,6 +47,7 @@
 - **게임**: 실수 표시 · 실수 3회 제한 · 같은 숫자 강조 · 진동 (각 스위치 + 설명)
 - **언어**: 시스템 기본 + 10개 언어
 - **문의하기 · 앱 정보**: 운영자 `psdus`, `psdus0331@gmail.com` 열기/복사, 문의 페이지, 개인정보처리방침, 버전, 로컬 저장·AdMob 고지
+- **광고 제거(인앱 결제)**: 광고 제거 · ₩2,900 버튼(Play 연결 시 실시간 가격) · 구매 복원 · 결제 안내 · 상태 문구, 구매 후 ‘광고 제거 완료 ✓’ 배지
 - **데이터**: 기록 초기화(확인 다이얼로그)
 
 ### 6) 문의하기 (헤더 우측 ⓘ)
@@ -107,7 +108,8 @@ RELEASE_SIGNING_PROPERTIES=/workspace/downloads/sudoku-keystore/keystore.propert
 - `MainActivityTest` — 난이도 화면·게임 입력·실수·게임오버·메모·실행취소·힌트·타이머·일시정지·자동 일시정지/복원·완성 기록·새 게임 확인·설정 스위치·테마·언어·기록 초기화·문의하기·배너 3단 비겹침
 - `BoardRenderTest` — 네이티브 그래픽 픽셀로 하이라이트·틀린 숫자·메모·3×3 굵은 경계·사용자 숫자 색 검증
 - `BrandingAndLocaleTest` — 10개 언어 앱 이름·리소스 키 일치·금지 브랜드명 0건·locales_config·언어 전환 화면
-- `ScreenshotRenderTest` — 1080×1920 광고 없는 스크린샷 4장 렌더(`01_play_light`, `02_play_notes`, `03_stats`, `04_settings`)
+- `BillingTest` — 광고 제거(remove_ads, ₩2,900) 캐시·설정 카드·구매 즉시 배너 숨김·복원·환불·10개 언어·Billing 8.3.0 검증
+- `ScreenshotRenderTest` — 1080×1920 광고 없는 스크린샷 4장 렌더(`01_play_light`, `02_play_notes`, `03_stats`, `04_settings`) + 인앱 결제 스크린샷 2장(`remove_ads`, `ad_removed`)
 
 ## 비밀 정보
 - 고정 업로드 서명 키와 비밀번호는 `/workspace/downloads/sudoku-keystore/`에만 보관하고 저장소에 커밋하지 않습니다.

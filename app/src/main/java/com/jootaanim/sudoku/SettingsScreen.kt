@@ -22,12 +22,89 @@ internal fun MainActivity.buildSettingsScreen(): View {
         matchWrap(),
     )
 
-    col.addView(buildDisplayCard(), matchWrap().apply { topMargin = dp(12f) })
+    // 광고 제거(인앱 결제) 카드 — 개인용 무광고 빌드(billing_enabled=false)에는 나오지 않는다.
+    if (billingEnabled()) {
+        col.addView(buildRemoveAdsCard(), matchWrap().apply { topMargin = dp(12f) })
+    }
+    col.addView(buildDisplayCard(), matchWrap().apply { topMargin = dp(10f) })
     col.addView(buildGameplayCard(), matchWrap().apply { topMargin = dp(10f) })
     col.addView(buildLanguageCard(), matchWrap().apply { topMargin = dp(10f) })
     col.addView(buildInfoCard(), matchWrap().apply { topMargin = dp(10f) })
     col.addView(buildDataCard(), matchWrap().apply { topMargin = dp(10f) })
     return col
+}
+
+// ───────────────────────── 광고 제거 (인앱 결제) ─────────────────────────
+
+private fun MainActivity.buildRemoveAdsCard(): View {
+    val card = sectionCard(getString(R.string.remove_ads_title), "remove_ads_card")
+    removeAdsCard = card
+
+    val badge = styledText(getString(R.string.remove_ads_done_badge), 12.5f, col(R.color.blue), bold = true).apply {
+        gravity = Gravity.CENTER
+        includeFontPadding = false
+        setPadding(dp(10f), dp(6f), dp(10f), dp(6f))
+        background = rounded(col(R.color.blue_soft), 14f)
+        visibility = View.GONE
+        tag = "remove_ads_badge"
+    }
+    card.addView(badge, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(10f) })
+    removeAdsBadge = badge
+
+    val sub = styledText(getString(R.string.remove_ads_sub), 13f, col(R.color.text_secondary)).apply {
+        setLineSpacing(0f, 1.35f)
+        tag = "remove_ads_sub"
+    }
+    card.addView(sub, matchWrap().apply { bottomMargin = dp(14f) })
+    removeAdsSub = sub
+
+    val priceBtn = pillButton(
+        text = getString(R.string.remove_ads_button, AdFreeStore.DEFAULT_PRICE),
+        textColor = col(R.color.white),
+        bg = col(R.color.indigo),
+        tag = "remove_ads_price_btn",
+        heightDp = 52f,
+        radiusDp = 16f,
+        sizeSp = 15f,
+        hPadDp = 14f,
+    )
+    priceBtn.setOnClickListener { requestRemoveAdsPurchase() }
+    card.addView(priceBtn, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(52f)))
+    removeAdsPriceBtn = priceBtn
+
+    val restoreBtn = pillButton(
+        text = getString(R.string.remove_ads_restore),
+        textColor = col(R.color.text_primary),
+        bg = col(R.color.fill),
+        strokeColor = col(R.color.card_stroke),
+        tag = "remove_ads_restore_btn",
+        heightDp = 52f,
+        radiusDp = 16f,
+        sizeSp = 14.5f,
+        hPadDp = 14f,
+    )
+    restoreBtn.setOnClickListener { requestRemoveAdsRestore() }
+    card.addView(restoreBtn, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(52f)).apply { topMargin = dp(8f) })
+    removeAdsRestoreBtn = restoreBtn
+
+    val note = hintText(getString(R.string.remove_ads_play_note), "remove_ads_play_note").apply {
+        gravity = Gravity.CENTER_HORIZONTAL
+        setPadding(0, dp(10f), 0, 0)
+    }
+    card.addView(note, matchWrap())
+    removeAdsPlayNote = note
+
+    val status = styledText("", 12.5f, col(R.color.indigo), bold = true).apply {
+        gravity = Gravity.CENTER_HORIZONTAL
+        setPadding(0, dp(8f), 0, 0)
+        visibility = View.GONE
+        tag = "remove_ads_status"
+    }
+    card.addView(status, matchWrap())
+    removeAdsStatus = status
+
+    renderRemoveAdsCard()
+    return card
 }
 
 // ───────────────────────── 화면 (테마) ─────────────────────────

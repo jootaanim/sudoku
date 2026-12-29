@@ -7,6 +7,9 @@ import android.graphics.Color
 import android.os.Looper
 import android.view.View
 import androidx.test.core.app.ApplicationProvider
+import com.android.billingclient.api.BillingClient
+import com.android.billingclient.api.BillingResult
+import com.android.billingclient.api.Purchase
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -25,6 +28,8 @@ import java.time.LocalDateTime
 /**
  * Robolectric API 35 · 360×640dp(xxhdpi = 1080×1920) 환경에서 핵심 화면 4장을 실제로 렌더해 PNG 로 저장한다.
  * 저장 위치: downloads/sudoku-store-v1.0.0/screenshots/
+ * 그리고 v1.0.1 인앱 결제 스크린샷 2장은 downloads/sudoku-store-v1.0.1/ 에 저장한다:
+ *  remove_ads.png (구매 전 — 광고 제거 · ₩2,900 + 구매 복원) · ad_removed.png (구매 완료 — 광고 제거 완료 ✓ 배지)
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "ko-w360dp-h640dp-xxhdpi")
@@ -49,10 +54,26 @@ class ScreenshotRenderTest {
             return File("build/screenshots").apply { mkdirs() }
         }
 
+    private val outDirV101: File
+        get() {
+            val env = System.getenv("SCREENSHOT_OUT_DIR")
+            val candidates = listOfNotNull(
+                env?.takeIf { it.isNotBlank() }?.let { File(it) },
+                File("/workspace/downloads/sudoku-store-v1.0.1")
+                    .takeIf { File("/workspace/downloads").isDirectory },
+                File("build/screenshots-v1.0.1"),
+            )
+            for (dir in candidates) {
+                if (dir.isDirectory || dir.mkdirs()) return dir
+            }
+            return File("build/screenshots-v1.0.1").apply { mkdirs() }
+        }
+
     @Before
     fun setUp() {
         AppClock.overrideNow = now
         ctx.getSharedPreferences(SudokuStore.PREFS_NAME, Context.MODE_PRIVATE).edit().clear().commit()
+        ctx.getSharedPreferences("billing_prefs", Context.MODE_PRIVATE).edit().clear().commit()
         SudokuStore(ctx).saveSettings(GameSettings())
     }
 
@@ -60,6 +81,7 @@ class ScreenshotRenderTest {
     fun tearDown() {
         AppClock.reset()
         ctx.getSharedPreferences(SudokuStore.PREFS_NAME, Context.MODE_PRIVATE).edit().clear().commit()
+        ctx.getSharedPreferences("billing_prefs", Context.MODE_PRIVATE).edit().clear().commit()
     }
 
     private fun idle(rounds: Int = 3) {
@@ -92,8 +114,10 @@ class ScreenshotRenderTest {
         return bmp
     }
 
-    private fun save(bmp: Bitmap, name: String): File {
-        val file = File(outDir, name)
+    private fun save(bmp: Bitmap, name: String): File = saveIn(outDir, bmp, name)
+
+    private fun saveIn(dir: File, bmp: Bitmap, name: String): File {
+        val file = File(dir, name)
         FileOutputStream(file).use { out -> bmp.compress(Bitmap.CompressFormat.PNG, 100, out) }
         assertEquals(1080, bmp.width)
         assertEquals(1920, bmp.height)
@@ -178,6 +202,31 @@ class ScreenshotRenderTest {
         // ── 04 설정 탭: 테마·게임 옵션·언어 ──
         clickTag(act, "tab_settings")
         save(captureBitmap(act), "04_settings.png")
+    }
+
+    /** v1.0.1 인앱 결제 스크린샷 2장 — 구매 전 '광고 제거' 카드와 구매 완료 '광고 제거 완료 ✓' 배지. */
+    @Test
+    fun renderRemoveAdsScreens() {
+        ctx.getSharedPreferences(SudokuStore.PREFS_NAME, Context.MODE_PRIVATE).edit().clear().commit()
+        ctx.getSharedPreferences("billing_prefs", Context.MODE_PRIVATE).edit().clear().commit()
+        val act = launch()
+        clickTag(act, "tab_settings")
+        layoutFull(act)
+        // Play 연결 + 실시간 가격(₩2,900) 상태
+        act.billing.simulateConnectedForTest("₩2,900")
+        idle()
+        saveIn(outDirV101, captureBitmap(act), "remove_ads.png")
+
+        // 구매 완료 — '광고 제거 완료 ✓' 배지 + 가격 버튼 숨김
+        val json = "{\"orderId\":\"GPA.0000-0000-0000-00000\",\"packageName\":\"com.jootaanim.sudoku\"," +
+            "\"productId\":\"remove_ads\",\"purchaseTime\":1767000000000,\"purchaseState\":0," +
+            "\"purchaseToken\":\"tok-screenshot\",\"acknowledged\":false,\"quantity\":1}"
+        val purchase = Purchase(json, "test-signature")
+        val result = BillingResult.newBuilder().setResponseCode(BillingClient.BillingResponseCode.OK).build()
+        act.billing.simulatePurchasesUpdatedForTest(result, listOf(purchase))
+        idle()
+        saveIn(outDirV101, captureBitmap(act), "ad_removed.png")
+        act.finish()
     }
 
     private fun bits(vararg digits: Int): Int {
