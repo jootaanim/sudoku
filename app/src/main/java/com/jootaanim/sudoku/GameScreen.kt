@@ -34,7 +34,7 @@ internal class MiniGridIcon(context: Context, private val colorRes: Int) : View(
     }
 }
 
-/** 공통 헤더 — 왼쪽 제목, 오른쪽 ⓘ 문의하기 버튼. */
+/** 공통 헤더 — 제목만 표시한다. (가이드 15번: 헤더의 ⓘ·문의 버튼 없음, 문의·앱 정보는 설정 탭에서 연다.) */
 internal fun MainActivity.buildHeader(title: String, titleTag: String): View {
     val row = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
@@ -45,20 +45,6 @@ internal fun MainActivity.buildHeader(title: String, titleTag: String): View {
         styledText(title, 19f, col(R.color.text_primary), bold = true).apply { tag = titleTag },
         LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f),
     )
-    val info = TextView(this).apply {
-        text = "ⓘ"
-        gravity = Gravity.CENTER
-        setTextSize(TypedValue.COMPLEX_UNIT_SP, 19f)
-        setTextColor(col(R.color.text_secondary))
-        includeFontPadding = false
-        isClickable = true
-        isFocusable = true
-        tag = "btn_contact"
-        contentDescription = getString(R.string.contact_title)
-        background = rippleBg(col(R.color.card), 18f, strokeWidthDp = 1f, strokeColor = col(R.color.card_stroke))
-        setOnClickListener { showContactDialog() }
-    }
-    row.addView(info, LinearLayout.LayoutParams(dp(36f), dp(36f)))
     return row
 }
 

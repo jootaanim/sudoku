@@ -35,8 +35,8 @@ android {
         applicationId = "com.jootaanim.sudoku"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.0.1"
+        versionCode = 3
+        versionName = "1.0.2"
         // Google AdMob 앱 ID (Simple Sudoku, pub-4656291081553950).
         // AndroidManifest.xml 의 com.google.android.gms.ads.APPLICATION_ID 로 들어간다.
         // 디버그 빌드는 아래 debug 블록에서 Google 공식 테스트 앱 ID로 덮어쓴다.
@@ -116,10 +116,8 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
     implementation("androidx.browser:browser:1.8.0")
     // Google AdMob (하단 배너 광고) — Kotlin 2.1.21 호환 검증된 24.9.0
+    // 무료 + AdMob 광고 전용(인앱 결제 없음).
     implementation("com.google.android.gms:play-services-ads:24.9.0")
-    // Google Play Billing — 1회성 비소모성 '광고 제거'(remove_ads, 2,900원) 인앱 결제 (v1.0.1).
-    // 7.1.1 은 Play Console 에서 "8.0.0 이상 필수" 오류로 저장 거부되므로 8.3.0 을 쓴다(Kotlin 2.1.21 호환 검증).
-    implementation("com.android.billingclient:billing-ktx:8.3.0")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.18.1")
     testImplementation("androidx.test:core:1.6.1")

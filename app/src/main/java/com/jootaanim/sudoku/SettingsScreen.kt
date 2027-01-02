@@ -7,7 +7,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import com.google.android.material.switchmaterial.SwitchMaterial
 
-/** ‘설정’ 화면 — 화면 테마, 게임 옵션, 언어, 문의하기 · 앱 정보, 데이터. */
+/** ‘설정’ 화면 — 앱 공유, 화면 테마, 게임 옵션, 언어, 문의하기 · 앱 정보, 데이터. */
 internal fun MainActivity.buildSettingsScreen(): View {
     val col = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
@@ -15,17 +15,9 @@ internal fun MainActivity.buildSettingsScreen(): View {
         tag = "settings_screen"
     }
     col.addView(buildHeader(getString(R.string.tab_settings), "settings_title"), matchWrap())
-    col.addView(
-        styledText(getString(R.string.settings_subtitle), 12.5f, col(R.color.text_secondary)).apply {
-            setPadding(0, dp(4f), 0, 0)
-        },
-        matchWrap(),
-    )
-
-    // 광고 제거(인앱 결제) 카드 — 개인용 무광고 빌드(billing_enabled=false)에는 나오지 않는다.
-    if (billingEnabled()) {
-        col.addView(buildRemoveAdsCard(), matchWrap().apply { topMargin = dp(12f) })
-    }
+    // 가이드 16번 — 제목만 봐도 아는 항목(상단 부제·공유·문의/개인정보 행)에는 회색 설명 문구를 넣지 않는다.
+    // 가이드 14번 — `앱 공유하기` · `개발자의 다른 앱 보기` 카드를 설정 탭 제일 위(헤더 바로 아래 첫 카드)에 둔다.
+    col.addView(buildShareCard(), matchWrap().apply { topMargin = dp(12f) })
     col.addView(buildDisplayCard(), matchWrap().apply { topMargin = dp(10f) })
     col.addView(buildGameplayCard(), matchWrap().apply { topMargin = dp(10f) })
     col.addView(buildLanguageCard(), matchWrap().apply { topMargin = dp(10f) })
@@ -34,76 +26,19 @@ internal fun MainActivity.buildSettingsScreen(): View {
     return col
 }
 
-// ───────────────────────── 광고 제거 (인앱 결제) ─────────────────────────
+// ───────────────────────── 앱 공유 · 개발자의 다른 앱 보기 (가이드 14번) ─────────────────────────
 
-private fun MainActivity.buildRemoveAdsCard(): View {
-    val card = sectionCard(getString(R.string.remove_ads_title), "remove_ads_card")
-    removeAdsCard = card
-
-    val badge = styledText(getString(R.string.remove_ads_done_badge), 12.5f, col(R.color.blue), bold = true).apply {
-        gravity = Gravity.CENTER
-        includeFontPadding = false
-        setPadding(dp(10f), dp(6f), dp(10f), dp(6f))
-        background = rounded(col(R.color.blue_soft), 14f)
-        visibility = View.GONE
-        tag = "remove_ads_badge"
-    }
-    card.addView(badge, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(10f) })
-    removeAdsBadge = badge
-
-    val sub = styledText(getString(R.string.remove_ads_sub), 13f, col(R.color.text_secondary)).apply {
-        setLineSpacing(0f, 1.35f)
-        tag = "remove_ads_sub"
-    }
-    card.addView(sub, matchWrap().apply { bottomMargin = dp(14f) })
-    removeAdsSub = sub
-
-    val priceBtn = pillButton(
-        text = getString(R.string.remove_ads_button, AdFreeStore.DEFAULT_PRICE),
-        textColor = col(R.color.white),
-        bg = col(R.color.indigo),
-        tag = "remove_ads_price_btn",
-        heightDp = 52f,
-        radiusDp = 16f,
-        sizeSp = 15f,
-        hPadDp = 14f,
+private fun MainActivity.buildShareCard(): View {
+    val card = sectionCard(getString(R.string.share_section_title), "settings_share_card")
+    card.addView(
+        linkRow(getString(R.string.settings_share_title), "btn_share_app") { shareApp() },
+        matchWrap(),
     )
-    priceBtn.setOnClickListener { requestRemoveAdsPurchase() }
-    card.addView(priceBtn, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(52f)))
-    removeAdsPriceBtn = priceBtn
-
-    val restoreBtn = pillButton(
-        text = getString(R.string.remove_ads_restore),
-        textColor = col(R.color.text_primary),
-        bg = col(R.color.fill),
-        strokeColor = col(R.color.card_stroke),
-        tag = "remove_ads_restore_btn",
-        heightDp = 52f,
-        radiusDp = 16f,
-        sizeSp = 14.5f,
-        hPadDp = 14f,
+    card.addView(cardDivider())
+    card.addView(
+        linkRow(getString(R.string.settings_more_apps_title), "btn_more_apps") { openDeveloperApps() },
+        matchWrap(),
     )
-    restoreBtn.setOnClickListener { requestRemoveAdsRestore() }
-    card.addView(restoreBtn, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(52f)).apply { topMargin = dp(8f) })
-    removeAdsRestoreBtn = restoreBtn
-
-    val note = hintText(getString(R.string.remove_ads_play_note), "remove_ads_play_note").apply {
-        gravity = Gravity.CENTER_HORIZONTAL
-        setPadding(0, dp(10f), 0, 0)
-    }
-    card.addView(note, matchWrap())
-    removeAdsPlayNote = note
-
-    val status = styledText("", 12.5f, col(R.color.indigo), bold = true).apply {
-        gravity = Gravity.CENTER_HORIZONTAL
-        setPadding(0, dp(8f), 0, 0)
-        visibility = View.GONE
-        tag = "remove_ads_status"
-    }
-    card.addView(status, matchWrap())
-    removeAdsStatus = status
-
-    renderRemoveAdsCard()
     return card
 }
 
@@ -354,12 +289,8 @@ private fun MainActivity.buildDataCard(): View {
         background = rippleBg(col(R.color.card), 12f)
         setOnClickListener { confirmResetStats() }
     }
+    // 가이드 16번 — '기록 초기화'는 제목만으로 충분해 회색 설명 문구를 두지 않는다(확인 다이얼로그에서 다시 안내).
     row.addView(styledText(getString(R.string.reset_stats_title), 14.5f, col(R.color.red_now), bold = true))
-    row.addView(
-        styledText(getString(R.string.reset_stats_sub), 11.5f, col(R.color.text_muted)).apply {
-            setPadding(0, dp(3f), 0, 0)
-        }
-    )
     card.addView(row, matchWrap())
     return card
 }

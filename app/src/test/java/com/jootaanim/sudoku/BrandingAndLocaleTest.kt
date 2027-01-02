@@ -145,23 +145,19 @@ class BrandingAndLocaleTest {
                 R.string.win_title, R.string.game_over_title, R.string.contact_title,
                 R.string.privacy_policy, R.string.local_only_notice, R.string.admob_notice,
                 R.string.section_game, R.string.section_appearance, R.string.section_language,
-                R.string.remove_ads_title, R.string.remove_ads_sub, R.string.remove_ads_button,
-                R.string.remove_ads_done_badge, R.string.remove_ads_done_sub, R.string.remove_ads_restore,
-                R.string.remove_ads_play_note, R.string.remove_ads_status_connecting,
-                R.string.remove_ads_status_connected, R.string.remove_ads_status_unavailable,
-                R.string.remove_ads_status_product_unavailable, R.string.remove_ads_status_purchasing,
-                R.string.remove_ads_status_pending, R.string.remove_ads_status_purchased,
-                R.string.remove_ads_status_restored, R.string.remove_ads_status_restore_empty,
-                R.string.remove_ads_status_canceled, R.string.remove_ads_status_failed,
-                R.string.remove_ads_status_already_owned,
+                R.string.share_section_title, R.string.settings_share_title,
+                R.string.settings_more_apps_title, R.string.share_chooser_title,
+                R.string.share_app_desc, R.string.share_app_message, R.string.toast_share_failed,
             )) {
                 assertTrue("non-blank $tag $id", c.getString(id).isNotBlank())
             }
             // 번역되면 안 되는 값은 10개 언어 모두 같다
-            assertEquals("v1.0.1", c.getString(R.string.app_version_label))
+            assertEquals("v1.0.2", c.getString(R.string.app_version_label))
             assertEquals("psdus0331@gmail.com", c.getString(R.string.contact_email_value))
             assertEquals("https://jootaanim.github.io/sudoku/privacy-policy.html", c.getString(R.string.privacy_policy_url))
             assertEquals("https://jootaanim.github.io/sudoku/contact.html", c.getString(R.string.contact_url))
+            assertEquals("https://play.google.com/store/apps/details?id=com.jootaanim.sudoku", c.getString(R.string.play_store_url))
+            assertEquals("https://jootaanim.github.io/", c.getString(R.string.developer_apps_url))
             if (tag != "ko") {
                 assertFalse("app_name differs from ko $tag", c.getString(R.string.app_name) == ko.getString(R.string.app_name))
             }
@@ -180,7 +176,10 @@ class BrandingAndLocaleTest {
     @Test
     fun localeXmlFiles_coverSameKeysAsDefault() {
         val res = resDir()
-        val untranslated = setOf("privacy_policy_url", "contact_url", "admob_banner_unit_id", "app_version_label")
+        val untranslated = setOf(
+            "privacy_policy_url", "contact_url", "admob_banner_unit_id",
+            "play_store_url", "developer_apps_url", "app_version_label",
+        )
         val defaultKeys = stringKeys(File(res, "values/strings.xml")) - untranslated
         assertTrue("default keys > 90", defaultKeys.size > 90)
         assertTrue(defaultKeys.containsAll(listOf(

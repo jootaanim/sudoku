@@ -181,8 +181,10 @@ class MainActivityTest {
         assertEquals("게임", textOf(act, "tab_game"))
         assertEquals("기록", textOf(act, "tab_stats"))
         assertEquals("설정", textOf(act, "tab_settings"))
-        // 헤더 ⓘ 문의하기 버튼
-        assertNotNull(findTag(act.window.decorView, "btn_contact"))
+        // 가이드 15번 — 헤더에는 제목만 두고 ⓘ·문의 버튼은 없다(문의는 설정 탭에서 연다).
+        assertNull(findTag(act.window.decorView, "btn_contact"))
+        val header = requireTag(act, "header_row") as LinearLayout
+        assertEquals("헤더 자식은 제목 하나", 1, header.childCount)
         // 진행 중인 판이 없으니 board 는 없다
         assertNull(findTag(act.window.decorView, "sudoku_board"))
     }
@@ -661,9 +663,11 @@ class MainActivityTest {
     // ───────────── 문의하기 ─────────────
 
     @Test
-    fun headerContactButton_opensDialogWithOperatorEmailAndActions() {
+    fun settingsContactRow_opensDialogWithOperatorEmailAndActions() {
+        // 가이드 15번 — 문의하기 다이얼로그는 설정 탭의 '문의하기 · 앱 정보' 행에서만 연다(헤더 ⓘ 없음).
         val act = launch()
-        clickTag(act, "btn_contact")
+        clickTag(act, "tab_settings")
+        clickTag(act, "btn_contact_settings")
         val dialog = ShadowDialog.getLatestDialog()
         assertNotNull(dialog)
         val dRoot = dialog.window!!.decorView
@@ -700,7 +704,7 @@ class MainActivityTest {
         assertNotNull(findTag(act.window.decorView, "btn_contact_settings"))
         assertNotNull(findTag(act.window.decorView, "btn_contact_page"))
         assertNotNull(findTag(act.window.decorView, "btn_privacy_policy"))
-        assertEquals("v1.0.1", textOf(act, "app_version"))
+        assertEquals("v1.0.2", textOf(act, "app_version"))
         assertTrue(allTexts(act).contains("운영자 psdus · psdus0331@gmail.com"))
         clickTag(act, "btn_contact_settings")
         val texts = dialogTexts()
